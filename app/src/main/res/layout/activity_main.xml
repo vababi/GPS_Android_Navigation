@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <org.osmdroid.views.MapView
+        android:id="@+id/mapView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layout_gravity="top"
+        android:background="#90FFFFFF">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:text="Status: Oprit"
+                android:textStyle="bold"
+                android:textColor="#333333" />
+
+            <ImageButton
+                android:id="@+id/btnNightMode"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="1dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_compass"
+                android:scaleType="fitCenter"
+                app:tint="#333333" />
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:baselineAligned="false"
+            android:weightSum="3">
+
+            <Button
+                android:id="@+id/btnStartStop"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:text="START"
+                android:gravity="center"
+                android:backgroundTint="#4CAF50"
+                android:textColor="@android:color/white"
+                android:layout_marginEnd="2dp"/>
+
+            <Button
+                android:id="@+id/btnPoi"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:text="Locații speciale"
+                android:gravity="center"
+                android:backgroundTint="#FF9800"
+                android:textColor="@android:color/white"
+                android:layout_marginHorizontal="2dp"/>
+
+            <Button
+                android:id="@+id/btnLoadLast"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:text="ISTORIC"
+                android:gravity="center"
+                android:backgroundTint="#2196F3"
+                android:textColor="@android:color/white"
+                android:layout_marginStart="2dp"/>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvTotalDistance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Distanță: 0.00 km"
+            android:gravity="center"
+            android:layout_marginTop="4dp"
+            android:textStyle="bold"
+            android:textColor="#1B5E20" />
+
+        <TextView
+            android:id="@+id/tvAvgSpeed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Viteză medie: 0.00 km/h"
+            android:gravity="center"
+            android:layout_marginTop="2dp"
+            android:textStyle="bold"
+            android:textColor="#1B5E20" />
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabCenter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="76dp"
+        android:src="@android:drawable/ic_menu_mylocation"
+        app:backgroundTint="#FFFFFF"
+        app:rippleColor="#673AB7" />
+
+    <LinearLayout
+        android:id="@+id/bottomSheetDetails"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@android:color/white"
+        android:elevation="16dp"
+        android:padding="16dp"
+        app:behavior_peekHeight="60dp"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+
+        <TextView
+            android:id="@+id/btnToggleDetails"
+            android:layout_width="match_parent"
+            android:layout_height="35dp"
+            android:text="▲ APASĂ PENTRU DETALII GPS LIVE ▲"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:background="#673AB7"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="12dp">
+
+            <TextView android:id="@+id/tvLatitude" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Latitudine: --" android:textSize="14sp" android:padding="1dp"/>
+            <TextView android:id="@+id/tvLongitude" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Longitudine: --" android:textSize="14sp" android:padding="1dp"/>
+            <TextView android:id="@+id/tvDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Data: --" android:textSize="14sp" android:padding="1dp"/>
+            <TextView android:id="@+id/tvTime" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ora: --" android:textSize="14sp" android:padding="1dp"/>
+            <TextView android:id="@+id/tvSatellites" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sateliți utilizați: --" android:textSize="14sp" android:padding="1dp"/>
+            <TextView android:id="@+id/tvExtraInfo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Viteză: -- | Altitudine: --" android:textSize="14sp" android:padding="1dp" android:textColor="#388E3C"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
